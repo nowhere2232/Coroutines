@@ -11,17 +11,17 @@ public class SceneFader : MonoBehaviour
     private void Start()
     {
         if (SceneManager.GetActiveScene().name == "GameScene")
-            StartCoroutine(_fadeIn());
+            StartCoroutine(FadeIn());
         else
             _fadeImage.color = new Color(0, 0, 0, 0);
     }
 
     public void LoadScene(string sceneName)
     {
-        StartCoroutine(_fadeOutAndLoad(sceneName));
+        StartCoroutine(FadeOutAndLoad(sceneName));
     }
 
-    private IEnumerator _fadeOutAndLoad(string sceneName)
+    private IEnumerator FadeOutAndLoad(string sceneName)
     {
         float t = 0f;
         while (t < _fadeDuration)
@@ -35,7 +35,7 @@ public class SceneFader : MonoBehaviour
         SceneManager.LoadScene(sceneName);
     }
 
-    private IEnumerator _fadeIn()
+    private IEnumerator FadeIn()
     {
         _fadeImage.color = new Color(0, 0, 0, 1);
         float t = 0f;
