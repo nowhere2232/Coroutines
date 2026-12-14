@@ -9,7 +9,7 @@ public class ColorAbility : MonoBehaviour
     [SerializeField] private Image _cooldownOverlay;
     [SerializeField] private TMP_Text _cooldownText;
     [SerializeField] private float _cooldown = 3f;
-    [SerializeField] private Renderer _targetRenderer;
+    [SerializeField] private Image _targetImage;
     [SerializeField] private Color _activeColor = Color.red;
 
     private Color _defaultColor;
@@ -17,15 +17,15 @@ public class ColorAbility : MonoBehaviour
 
     private void Start()
     {
-        if (_targetRenderer != null)
-            _defaultColor = _targetRenderer.material.color;
+        if (_targetImage != null)
+            _defaultColor = _targetImage.material.color;
     }
 
     public void Use()
     {
         if (_onCooldown) return;
-        if (_targetRenderer != null)
-            _targetRenderer.material.color = _activeColor;
+        if (_targetImage != null)
+            _targetImage.material.color = _activeColor;
         StartCoroutine(CooldownRoutine());
     }
 
@@ -48,7 +48,7 @@ public class ColorAbility : MonoBehaviour
         _button.interactable = true;
         _onCooldown = false;
 
-        if (_targetRenderer != null)
-            _targetRenderer.material.color = _defaultColor;
+        if (_targetImage != null)
+            _targetImage.material.color = _defaultColor;
     }
 }
